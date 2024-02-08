@@ -7,7 +7,7 @@
 Origami Kernel Manager is a set of utilities for power users to tune, adjust, and manage the kernel parameters through the command line interface (CLI), specifically on termux. It aims to deliver a comprehensive solution for enhancing device performance and customization by providing various settings for kernel fine-tuning.
 
 > [!IMPORTANT]
-> As this project is designed to run under Termux CLI, we assumed you have about basic CLI commands before installing, if not maybe Franco Kernel Manager or other Kernel Managers is a better choice for you.
+> As this project is designed to run under Termux CLI, we assumed you have knowledge about basic CLI commands before installing, if not maybe Franco Kernel Manager or other Kernel Managers is a better choice for you.
 
 Let's get started:
 - [Installation and running Origami Kernel Manager](#installation-and-running-origami-kernel-manager)
