@@ -75,7 +75,9 @@ make install
 Just like previous method, you should see output like that if installation success.
 
 ## Updating Origami Kernel Manager to newer version
-For updating Origami Kernel Manager, you need to uninstall and reinstall it. Check out [Uninstall Origami Kernel Manager](#uninstall-origami-kernel-manager).
+For updating Origami Kernel Manager, you need to uninstall and reinstall with newer version. Check out [Uninstall Origami Kernel Manager](#uninstall-origami-kernel-manager).
+
+Additionally, if you using make method for installation, run `git pull` on repository directory for checkout changes for newer version.
 
 ## Uninstall Origami Kernel Manager
 Uninstallation of Origami Kernel Manager is different depending on you method for installing.
