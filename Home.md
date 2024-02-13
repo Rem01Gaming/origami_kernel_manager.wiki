@@ -1,4 +1,4 @@
-![Hero image](https://repository-images.githubusercontent.com/730936864/4fadac3e-858c-4363-bf34-527305d561aa)
+![Hero image](https://github.com/Rem01Gaming/origami_kernel_manager/blob/main/.assets/hero_img.png)
 
 ---
 
