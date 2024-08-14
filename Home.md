@@ -13,7 +13,7 @@ Let's get started:
 - [Installation and running Origami Kernel Manager](#installation-and-running-origami-kernel-manager)
   - [Getting ready for installation](#getting-ready-for-installation)
   - [Installation with deb package](#installation-with-deb-package-recommended)
-  - [Installation with make](#installatio-with-make)
+  - [Installation with make](#installation-with-make)
 - [Updating Origami Kernel Manager to newer version](#updating-origami-kernel-manager-to-newer-version)
 - [Uninstall Origami Kernel Manager](#uninstall-origami-kernel-manager)
 - [Contribute to Origami Kernel Manager](#contribute-to-origami-kernel-manager)
@@ -25,9 +25,6 @@ As we know Origami Kernel Manager runs on Termux CLI, first you need to install 
 > [!CAUTION]
 > **DO NOT** Install Termux from Play Store as it's deprecated and no longer supported. Please read [Termux Readme](https://github.com/termux/termux-app?tab=readme-ov-file#google-play-store-deprecated) for more info.
 
-> [!NOTE]
-> Make sure you download and install Termux APK that's compatible with your device architecture, either it's aarch64, aarch32 or X86. Otherwise it won't installed.
-
 After Termux installed, the first you want to do is install the newest versions of all packages currently installed on the Termux. You can use the command below for it.
 ```bash
 apt update && apt upgrade
@@ -38,51 +35,46 @@ And done! You are ready for install Origami Kernel Manager.
 There's 2 method that you can choose to install Origami Kernel Manager.
 
 ### Installation with deb package (Recommended)
-The first step is download the deb package from GitHub release of Origami Kernel Manager, you can use whatever tools for download the deb package but you must know where the download file will be placed.
-![Screenshot_20240208-143201_Chrome](https://github.com/Rem01Gaming/origami_kernel_manager/assets/85148357/bc44e129-c07e-4f2c-80c9-700fe0637e2d)
-
-After download the deb package, you need to navigate to the download directory of the deb package. Example if your download directory is `/sdcard/Download` :
+Just copy this command to Termux
 ```bash
-cd /sdcard/Download
-```
-And finally install the deb package with :
-```bash
+rm -f ./origami-kernel.deb
+apt install root-repo openssl jq wget -y
+latest_release=$(curl -s "https://api.github.com/repos/rem01gaming/origami_kernel_manager/releases/latest" | jq -r ".tag_name")
+wget https://github.com/Rem01Gaming/origami_kernel_manager/releases/download/$latest_release/origami-kernel.deb
 apt install ./origami-kernel.deb
+rm -f ./origami-kernel.deb
 ```
+
 If installation success, you should see the output like this
 ![Screenshot_20240208-144937_Termux](https://github.com/Rem01Gaming/origami_kernel_manager/assets/85148357/1a33fbe6-da19-4201-986b-7209b49b813c)
 
-### Installation with make
-While before we just download the deb package, in this method we need to clone *this repository*.
+## Installation with make
+If you wanted the latest ever changes, you can use this method.
 
-But before we can do that we need to install `git` and `make` on our Termux.
+- Install additional dependencies
 ```bash
-apt install git make
+apt install git make -y
 ```
 
-After `git` and `make` installed, we can start clone *this repository*.
+- Clone this repository
 ```bash
-git clone https://github.com/Rem01Gaming/origami_kernel_manager.git
+git clone https://github.com/Rem01Gaming/origami_kernel_manager
 ```
 
-After repository cloned, navigate to repository and start installation.
+- Navigate to repo directory and install okm
 ```bash
 cd origami_kernel_manager
-make install-dependence
 make install
 ```
 
-Just like previous method, you should see output like that if installation success.
+## Uninstall Origami Kernel Manager
+Uninstallation of Origami Kernel Manager is different depending on you method for installing.
+If you installed Origami Kernel Manager with deb package, simply run `apt remove origami-kernel`. But in you using make method for installation you need to navigate to repository directory and run `make uninstall`
 
 ## Updating Origami Kernel Manager to newer version
 For updating Origami Kernel Manager, you need to uninstall and reinstall with newer version. Check out [Uninstall Origami Kernel Manager](#uninstall-origami-kernel-manager).
 
 Additionally, if you using make method for installation, run `git pull` on repository directory for checkout changes for newer version.
-
-## Uninstall Origami Kernel Manager
-Uninstallation of Origami Kernel Manager is different depending on you method for installing.
-
-If you installed Origami Kernel Manager with deb package, simply run `apt remove origami-kernel`. But in you using make method for installation you need to navigate to repository directory and run `make uninstall`
 
 ## Contribute to Origami Kernel Manager
 Contributions are encouraged! Whether it's through issue submissions or pull requests, your input is valued in enhancing the Origami Kernel Manager.
