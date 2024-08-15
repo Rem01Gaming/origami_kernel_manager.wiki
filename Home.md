@@ -53,7 +53,7 @@ If you wanted the latest ever changes, you can use this method.
 
 - Install additional dependencies
 ```bash
-apt install git make -y
+apt install git root-repo make -y
 ```
 
 - Clone this repository
@@ -64,6 +64,7 @@ git clone https://github.com/Rem01Gaming/origami_kernel_manager
 - Navigate to repo directory and install okm
 ```bash
 cd origami_kernel_manager
+make install-dependence
 make install
 ```
 
